@@ -5,12 +5,13 @@
 	"scripts": {
 		"format": "prettier -w .",
 		"lint": "eslint ./",
+		"test": "node --test",
 		"package": "companion-module-build"
 	},
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/chilibytesdotcom/companion-module-chilibytes-pdfosc.git"
+		"url": "git+https://github.com/bitfocus/companion-module-chilibytes-pdfosc.git"
 	},
 	"engines": {
 		"node": "^22.20",

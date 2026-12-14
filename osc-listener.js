@@ -132,48 +132,26 @@ const oscListener = {
 
 		self.log('debug', `Received state: ${state}`)
 
-		// Determine if this is likely a test message
-		// We consider it a test if it's state 3 AND current or total pages are 99
-		const currentPage = self.getVariableValue('current')
-		const totalPages = self.getVariableValue('total')
-		const isTestMessage = state === 3 && (currentPage === 99 || totalPages === 99)
-
-		// Convert numeric state to descriptive text
-		let stateText = 'Unknown'
+		// PDFOSC state feedback: 1 = idle, 2 = OSC test, 3 = live presentation
 		switch (state) {
-			case 0:
-				stateText = 'Exited'
-				break
-			case 1:
-				stateText = 'Normal'
+			case 2:
+				self.setVariableValues({ state: 'Test', isTestMode: 'Yes' })
+				self.checkFeedbacks('showState')
 				break
 			case 3:
-				stateText = 'Presentation'
+				self.setVariableValues({ state: 'Presentation', isPresentation: 'Yes', isTestMode: 'No' })
+				self.checkFeedbacks('showState')
+				self.checkFeedbacks('presentationModeIndicator')
+				break
+			case 1:
+				self.setVariableValues({ state: 'Normal', isPresentation: 'No', isTestMode: 'No' })
+				self.checkFeedbacks('showState')
+				self.checkFeedbacks('presentationModeIndicator')
 				break
 			default:
-				stateText = `State ${state}`
+				self.setVariableValues({ state: `State ${state}` })
+				self.checkFeedbacks('showState')
 				break
-		}
-
-		// Set different variables based on whether this is a test message or real state change
-		if (isTestMessage) {
-			self.log('debug', 'Detected test message pattern - activating test mode indicators only')
-			self.setVariableValues({
-				state: stateText,
-				isTestMode: 'Yes',
-			})
-			// Only update the test indicator
-			self.checkFeedbacks('showState')
-		} else {
-			self.log('debug', 'Normal state change detected')
-			self.setVariableValues({
-				state: stateText,
-				isPresentation: state === 3 ? 'Yes' : 'No',
-				isTestMode: 'No',
-			})
-			// Update both feedback types
-			self.checkFeedbacks('showState')
-			self.checkFeedbacks('presentationModeIndicator')
 		}
 	},
 

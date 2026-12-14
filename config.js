@@ -40,8 +40,9 @@ const configFields = [
 		type: 'static-text',
 		label: '',
 		value: `The IP address and port of your PDFOSC machine. Default: <b>127.0.0.1:55550</b><br/>
-		Values can be changed from the <b>Config OSC</b> menu in PDFOSC.<br/>
-		Port value must be the same as the <b>Listen Port</b> in the PDFOSC machine.`,
+		Set in PDFOSC under <b>Config → OSC…</b><br/>
+		Must match the PDFOSC <b>Listen Port</b>.<br/>
+		In PDFOSC set <b>IP Address</b> (Output Settings) to this Companion machine.`,
 		width: 12,
 	},
 	{
@@ -57,8 +58,9 @@ const configFields = [
 		type: 'static-text',
 		label: '',
 		value: `This port will listen for OSC messages from PDFOSC. Default: <b>55551</b><br/>
-		Values can be changed from the <b>Config OSC</b> menu in PDFOSC.<br/>
-		Port value must be the same as the <b>Output Port</b> in the PDFOSC machine.`,
+		Set in PDFOSC under <b>Config → OSC…</b><br/>
+		Must match the PDFOSC <b>Output Port</b>.<br/>
+		In PDFOSC set <b>IP Address</b> (Output Settings) to this Companion machine.`,
 		width: 12,
 	},
 ]
