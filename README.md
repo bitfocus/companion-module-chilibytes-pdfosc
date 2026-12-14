@@ -79,9 +79,13 @@ Having issues or suggestions?
 
 - Test indicator now follows PDFOSC state 2 (requires PDFOSC 3.1 or later)
 - PRESENTING indicator always follows state 3 (fixes a false Test state on a 99-page document)
-- Runtime updated to node22
+- Runtime node26, @companion-module/base 1.15, module tools 2.9 (from the bitfocus 1.0.5 update)
 - Repository URL moved to bitfocus
 - Updated help text
+
+### v1.0.5
+
+- Node 26 runtime and dependency updates (bitfocus)
 
 ### v1.0.4
 
